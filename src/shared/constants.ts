@@ -18,6 +18,8 @@ export const ROUTES = {
   SETTINGS: '/settings',
   LEARN: '/learn',
   LITERACY: '/learn/literacy',
+  LITERACY_REVIEW: '/learn/literacy/review',
+  LITERACY_LESSON: '/learn/literacy/:lessonId',
   COLORING: '/coloring',
   COLORING_PAINT: '/coloring/paint/:templateId',
   COLORING_DRAFTS: '/coloring/drafts',
@@ -25,6 +27,10 @@ export const ROUTES = {
   COLORING_FINISHED: '/coloring/finished',
   COLORING_FINISHED_VIEW: '/coloring/finished/:finishedId',
 } as const
+
+export function literacyLessonPath(lessonId: string): string {
+  return `/learn/literacy/${encodeURIComponent(lessonId)}`
+}
 
 export function coloringPaintPath(templateId: string): string {
   return `/coloring/paint/${encodeURIComponent(templateId)}`

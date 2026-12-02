@@ -15,6 +15,8 @@ const RedeemHistoryPage = lazy(() => import('./presentation/pages/RedeemHistory'
 const TaskHistoryPage = lazy(() => import('./presentation/pages/TaskHistory'))
 const SettingsPage = lazy(() => import('./presentation/pages/Settings'))
 const LearnPage = lazy(() => import('./presentation/pages/Learn'))
+const LiteracyHomePage = lazy(() => import('./presentation/pages/Learn/LiteracyHomePage'))
+const LiteracyReviewPage = lazy(() => import('./presentation/pages/Learn/LiteracyReviewPage'))
 const LiteracyPage = lazy(() => import('./presentation/pages/Learn/LiteracyPage'))
 const ColoringAlbumPage = lazy(() => import('./presentation/pages/Coloring/AlbumPage'))
 const ColoringPaintPage = lazy(() => import('./presentation/pages/Coloring/PaintPage'))
@@ -34,6 +36,8 @@ const prefetchPages = [
   () => import('./presentation/pages/TaskHistory'),
   () => import('./presentation/pages/Settings'),
   () => import('./presentation/pages/Learn'),
+  () => import('./presentation/pages/Learn/LiteracyHomePage'),
+  () => import('./presentation/pages/Learn/LiteracyReviewPage'),
   () => import('./presentation/pages/Learn/LiteracyPage'),
   () => import('./presentation/pages/Coloring/AlbumPage'),
   () => import('./presentation/pages/Coloring/PaintPage'),
@@ -74,7 +78,9 @@ function App() {
             <Route path={ROUTES.REDEEM_HISTORY} element={<RedeemHistoryPage />} />
             <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
             <Route path={ROUTES.LEARN} element={<LearnPage />} />
-            <Route path={ROUTES.LITERACY} element={<LiteracyPage />} />
+            <Route path={ROUTES.LITERACY} element={<LiteracyHomePage />} />
+            <Route path={ROUTES.LITERACY_REVIEW} element={<LiteracyReviewPage />} />
+            <Route path={ROUTES.LITERACY_LESSON} element={<LiteracyPage />} />
             <Route path={ROUTES.COLORING} element={<ColoringAlbumPage />} />
             <Route path={ROUTES.COLORING_PAINT} element={<ColoringPaintPage />} />
             <Route path={ROUTES.COLORING_DRAFTS} element={<ColoringDraftListPage />} />
