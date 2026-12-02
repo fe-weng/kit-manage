@@ -6,6 +6,7 @@ import type {
   ColoringResume,
   ColoringTemplate,
 } from '@/domain/coloring/types'
+import type { LiteracyProgress } from '@/domain/literacy/types'
 
 export class JsonBackupAdapter implements IBackupAdapter {
   constructor(private db: KidManageDB) {}
@@ -13,7 +14,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
   async exportAll(): Promise<BackupData> {
     const [
       tasks, taskLogs, pets, rewards, rewardLogs, pointBalances, categories, dailySnapshots,
-      templateRows, resumeRows, draftRows, finishedRows,
+      templateRows, resumeRows, draftRows, finishedRows, literacyProgress,
     ] = await Promise.all([
       this.db.tasks.toArray(),
       this.db.taskLogs.toArray(),
@@ -27,6 +28,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
       this.db.coloringResumes.toArray(),
       this.db.coloringDrafts.toArray(),
       this.db.coloringFinished.toArray(),
+      this.db.literacyProgress.toArray(),
     ])
 
     const [coloringTemplates, coloringResumes, coloringDrafts, coloringFinished] = await Promise.all([
@@ -51,6 +53,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
       coloringResumes,
       coloringDrafts,
       coloringFinished,
+      literacyProgress,
     }
   }
 
@@ -60,6 +63,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
     const coloringResumes = parseColoringResumes(data.coloringResumes)
     const coloringDrafts = parseColoringDrafts(data.coloringDrafts)
     const coloringFinished = parseColoringFinished(data.coloringFinished)
+    const literacyProgress = parseLiteracyProgress(data.literacyProgress)
 
     await this.db.transaction(
       'rw',
@@ -77,6 +81,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
         this.db.coloringDrafts,
         this.db.coloringFinished,
         this.db.coloringLabelCaches,
+        this.db.literacyProgress,
       ],
       async () => {
         await Promise.all([
@@ -93,6 +98,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
           this.db.coloringDrafts.clear(),
           this.db.coloringFinished.clear(),
           this.db.coloringLabelCaches.clear(),
+          this.db.literacyProgress.clear(),
         ])
 
         const bulkOps = [
@@ -118,6 +124,9 @@ export class JsonBackupAdapter implements IBackupAdapter {
         }
         if (coloringFinished.length > 0) {
           bulkOps.push(this.db.coloringFinished.bulkAdd(coloringFinished))
+        }
+        if (literacyProgress.length > 0) {
+          bulkOps.push(this.db.literacyProgress.bulkAdd(literacyProgress))
         }
         await Promise.all(bulkOps)
       }
@@ -159,6 +168,7 @@ export class JsonBackupAdapter implements IBackupAdapter {
       this.db.coloringDrafts.clear(),
       this.db.coloringFinished.clear(),
       this.db.coloringLabelCaches.clear(),
+      this.db.literacyProgress.clear(),
     ])
   }
 
@@ -189,6 +199,9 @@ export class JsonBackupAdapter implements IBackupAdapter {
       if (value !== undefined && !Array.isArray(value)) {
         throw new Error(`备份数据 ${key} 格式错误`)
       }
+    }
+    if (data.literacyProgress !== undefined && !Array.isArray(data.literacyProgress)) {
+      throw new Error('备份数据 literacyProgress 格式错误')
     }
   }
 
@@ -341,6 +354,30 @@ async function exportFinished(row: ColoringFinished): Promise<Record<string, unk
     createdAt: row.createdAt,
     imageBase64: await blobToBase64(row.imageBlob),
   }
+}
+
+function optionalTime(value: unknown): number | null {
+  if (value === null || value === undefined) return null
+  if (typeof value !== 'number' || !Number.isFinite(value)) return null
+  return value
+}
+
+function parseLiteracyProgress(raw: unknown[] | undefined): LiteracyProgress[] {
+  if (!raw) return []
+  const result: LiteracyProgress[] = []
+  for (const item of raw) {
+    if (typeof item !== 'object' || item === null) continue
+    const record = item as Record<string, unknown>
+    if (typeof record.characterId !== 'string' || record.characterId.length === 0) continue
+    result.push({
+      characterId: record.characterId,
+      litAt: optionalTime(record.litAt),
+      practicedAt: optionalTime(record.practicedAt),
+      reviewAt: optionalTime(record.reviewAt),
+      masteredAt: optionalTime(record.masteredAt),
+    })
+  }
+  return result
 }
 
 function parseColoringTemplates(raw: unknown[] | undefined): ColoringTemplate[] {

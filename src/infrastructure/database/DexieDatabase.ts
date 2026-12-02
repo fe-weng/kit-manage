@@ -6,6 +6,7 @@ import type {
   ColoringResume,
   ColoringTemplate,
 } from '@/domain/coloring/types'
+import type { LiteracyProgress } from '@/domain/literacy/types'
 
 export interface TaskRecord {
   id: string
@@ -102,6 +103,7 @@ export class KidManageDB extends Dexie {
   coloringDrafts!: Table<ColoringDraft>
   coloringFinished!: Table<ColoringFinished>
   coloringLabelCaches!: Table<ColoringLabelCache>
+  literacyProgress!: Table<LiteracyProgress>
 
   constructor() {
     super('kid-manage')
@@ -149,6 +151,9 @@ export class KidManageDB extends Dexie {
       coloringDrafts: 'id, templateId, updatedAt',
       coloringFinished: 'id, templateId, createdAt',
       coloringLabelCaches: 'templateId',
+    })
+    this.version(9).stores({
+      literacyProgress: 'characterId',
     })
   }
 }

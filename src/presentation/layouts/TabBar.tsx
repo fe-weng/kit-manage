@@ -4,7 +4,7 @@ import {
   CheckCircle,
   PawPrint,
   Gift,
-  PaintBrush,
+  BookOpen,
   GearSix,
 } from '@phosphor-icons/react'
 import { ROUTES } from '@/shared/constants'
@@ -21,7 +21,7 @@ const tabs: TabItem[] = [
   { path: ROUTES.TASKS, matchPaths: [ROUTES.TASKS, ROUTES.TASKS_MANAGE], label: '任务', icon: CheckCircle },
   { path: ROUTES.PET, matchPaths: [ROUTES.PET, ROUTES.PET_COLLECTION], label: '宠物', icon: PawPrint },
   { path: ROUTES.SHOP, matchPaths: [ROUTES.SHOP], label: '商城', icon: Gift },
-  { path: ROUTES.COLORING, matchPaths: [ROUTES.COLORING], label: '涂色', icon: PaintBrush },
+  { path: ROUTES.LEARN, matchPaths: [ROUTES.LEARN, ROUTES.COLORING], label: '学习', icon: BookOpen },
   { path: ROUTES.SETTINGS, matchPaths: [ROUTES.SETTINGS], label: '设置', icon: GearSix },
 ]
 

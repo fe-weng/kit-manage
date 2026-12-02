@@ -16,6 +16,8 @@ export const ROUTES = {
   REDEEM_HISTORY: '/shop/history',
   TASK_HISTORY: '/tasks/history',
   SETTINGS: '/settings',
+  LEARN: '/learn',
+  LITERACY: '/learn/literacy',
   COLORING: '/coloring',
   COLORING_PAINT: '/coloring/paint/:templateId',
   COLORING_DRAFTS: '/coloring/drafts',

@@ -15,6 +15,8 @@ export interface BackupData {
   coloringResumes?: unknown[]
   coloringDrafts?: unknown[]
   coloringFinished?: unknown[]
+  /** 识字进度。旧备份可以没有。课程内容不进入备份。 */
+  literacyProgress?: unknown[]
 }
 
 export interface IBackupAdapter {
