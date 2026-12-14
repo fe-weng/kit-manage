@@ -47,6 +47,12 @@ export const BUILTIN_COLORING_TEMPLATES: BuiltinColoringTemplateDef[] = [
     width: BUILTIN_IPAD_WIDTH,
     height: BUILTIN_IPAD_HEIGHT,
   },
+  {
+    id: 'builtin-cat-stage-5',
+    fileName: 'cat-stage-5-ipad.svg',
+    width: BUILTIN_IPAD_WIDTH,
+    height: BUILTIN_IPAD_HEIGHT,
+  },
 ]
 
 export function builtinColoringPublicPath(fileName: string): string {
